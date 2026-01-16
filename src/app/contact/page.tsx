@@ -1,7 +1,7 @@
 "use client"
 import AlertBox from '@/components/AlertBox'
 import ContactSection from '@/components/ContactSection'
-import React, { useState } from 'react'
+import React, { Suspense, useState } from 'react'
 
 const page = () => {
 
@@ -10,10 +10,13 @@ const page = () => {
 
 
   return (
+    <Suspense>
     <main>
       <ContactSection setAlertMessage={setAlertMessage} />
       <AlertBox message={alertMessage} okFunc={()=> setAlertMessage('')} />
     </main>
+
+    </Suspense>
   )
 }
 

@@ -63,87 +63,87 @@ const ContactForm = ({ setAlertMessage }: { setAlertMessage: React.Dispatch<Reac
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="rtlAnimate text-sm flex flex-col gap-3 p-6 text-(--color-secondary)
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="rtlAnimate text-sm flex flex-col gap-3 p-6 text-(--color-secondary)
                  bg-(--color-accent) rounded-2xl border-2 border-(--color-secondary)
                  max-w-110 w-full"
-    >
-      {/* Name */}
-      <input
-        {...register("name", {
-          required: "Name is required",
-          minLength: { value: 2, message: "Name must be at least 2 characters" },
-        })}
-        className="border border-(--color-secondary) p-2 bg-(--color-primary)"
-        placeholder="Enter your name"
-        disabled={isSubmitting}
-      />
-      {errors.name && <p className="text-red-600">{errors.name.message}</p>}
-
-      {/* Phone */}
-      <input
-        {...register("phone", {
-          required: "Phone number is required",
-          minLength: { value: 8, message: "Invalid phone number" },
-        })}
-        className="border border-(--color-secondary) p-2 bg-(--color-primary)"
-        placeholder="Enter your phone"
-        disabled={isSubmitting}
-      />
-      {errors.phone && <p className="text-red-600">{errors.phone.message}</p>}
-
-      {/* Email */}
-      <input
-        {...register("email", {
-          pattern: {
-            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-            message: "Invalid email address",
-          },
-        })}
-        className="border border-(--color-secondary) p-2 bg-(--color-primary)"
-        placeholder="Enter your email (Optional)"
-        disabled={isSubmitting}
-
-      />
-      {errors.email && <p className="text-red-600">{errors.email.message}</p>}
-
-      {/* Course */}
-      <select
-        {...register("course")}
-        className="border border-(--color-secondary) p-2 bg-(--color-primary)"
-        disabled={isSubmitting}
-
       >
-        <option value="not specified">
-          Select your interested course (Optional)
-        </option>
-        {coursesData.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.title}
+        {/* Name */}
+        <input
+          {...register("name", {
+            required: "Name is required",
+            minLength: { value: 2, message: "Name must be at least 2 characters" },
+          })}
+          className="border border-(--color-secondary) p-2 bg-(--color-primary)"
+          placeholder="Enter your name"
+          disabled={isSubmitting}
+        />
+        {errors.name && <p className="text-red-600">{errors.name.message}</p>}
+
+        {/* Phone */}
+        <input
+          {...register("phone", {
+            required: "Phone number is required",
+            minLength: { value: 8, message: "Invalid phone number" },
+          })}
+          className="border border-(--color-secondary) p-2 bg-(--color-primary)"
+          placeholder="Enter your phone"
+          disabled={isSubmitting}
+        />
+        {errors.phone && <p className="text-red-600">{errors.phone.message}</p>}
+
+        {/* Email */}
+        <input
+          {...register("email", {
+            pattern: {
+              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              message: "Invalid email address",
+            },
+          })}
+          className="border border-(--color-secondary) p-2 bg-(--color-primary)"
+          placeholder="Enter your email (Optional)"
+          disabled={isSubmitting}
+
+        />
+        {errors.email && <p className="text-red-600">{errors.email.message}</p>}
+
+        {/* Course */}
+        <select
+          {...register("course")}
+          className="border border-(--color-secondary) p-2 bg-(--color-primary)"
+          disabled={isSubmitting}
+
+        >
+          <option value="not specified">
+            Select your interested course (Optional)
           </option>
-        ))}
-      </select>
+          {coursesData.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.title}
+            </option>
+          ))}
+        </select>
 
-      {/* Message */}
-      <textarea
-        {...register("message", {
-          required: "Message is required",
-          minLength: { value: 10, message: "Message must be at least 10 characters" },
-        })}
-        placeholder="Enter your message"
-        className="border border-(--color-secondary) p-2 bg-(--color-primary) min-h-30"
-        disabled={isSubmitting}
+        {/* Message */}
+        <textarea
+          {...register("message", {
+            required: "Message is required",
+            minLength: { value: 10, message: "Message must be at least 10 characters" },
+          })}
+          placeholder="Enter your message"
+          className="border border-(--color-secondary) p-2 bg-(--color-primary) min-h-30"
+          disabled={isSubmitting}
 
-      />
-      {errors.message && (
-        <p className="text-red-600">{errors.message.message}</p>
-      )}
+        />
+        {errors.message && (
+          <p className="text-red-600">{errors.message.message}</p>
+        )}
 
-      <Button loading={isSubmitting}>
-        Submit
-      </Button>
-    </form>
+        <Button loading={isSubmitting}>
+          Submit
+        </Button>
+      </form>
   );
 };
 
